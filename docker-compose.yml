@@ -1,9 +1,6 @@
 services:
   meelo:
-    image: 
-arthichaud/meelo-front
-:
-v3.13.2
+    image: arthichaud/meelo-front:v3.13.2
     restart: unless-stopped
     environment:
       TZ: Asia/Shanghai
