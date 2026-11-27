@@ -7,7 +7,7 @@ TOS 应用仓库说明：Meelo 的容器化部署与应用中心打包准备。
 Meelo 是一个可在自有 NAS 上运行的容器应用。
 
 - 上游项目：https://github.com/Arthi-chaud/Meelo
-- Docker 镜像：arthichaud/meelo-front:v3.13.2
+- Docker 镜像：ghcr.io/arthi-chaud/meelo-front:v3.13.2（完整部署还需要 server、scanner、matcher、PostgreSQL、Meilisearch、RabbitMQ 和 transcoder）
 - 项目仓库：https://github.com/waskevin/tnas-app-meelo
 
 ## 双架构支持
@@ -21,9 +21,7 @@ Meelo 是一个可在自有 NAS 上运行的容器应用。
 
 ## Docker 运行示例
 
-```bash
-docker run -d --name meelo --restart unless-stopped -e TZ=Asia/Shanghai arthichaud/meelo-front:v3.13.2
-```
+`docker-compose.yml` 是按上游官方生产栈整理的完整示例；首次启动前请将所有 `change-me` 替换为本地随机值，并使用持久化卷。NAS x86_64 预检使用同一完整栈，入口为 `http://NAS地址:5000/`。
 
 如应用提供 Web UI，请根据上游文档和镜像暴露端口配置 TOS 应用端口映射；不要直接复用系统保留端口。数据目录应映射到 NAS 应用数据目录，以便升级和备份。
 
@@ -44,7 +42,7 @@ docker run -d --name meelo --restart unless-stopped -e TZ=Asia/Shanghai arthicha
 ## 相关链接
 
 - 上游：https://github.com/Arthi-chaud/Meelo
-- 镜像：https://hub.docker.com/r/arthichaud/meelo-front
+- 镜像：https://github.com/Arthi-chaud/Meelo/pkgs/container/meelo-front
 
 
 ## 仓库文件
