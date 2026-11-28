@@ -12,7 +12,7 @@ services:
     environment: {RABBITMQ_DEFAULT_USER: meelo, RABBITMQ_DEFAULT_PASS: change-me}
     volumes: [rabbitmq_data:/var/lib/rabbitmq]
   server:
-    image: ghcr.io/arthi-chaud/meelo-server:v3.13.2
+    image: arthichaud/meelo-server:v3.13.2
     environment:
       DATABASE_URL: postgresql://meelo:change-me@db:5432/meelo?schema=public
       MEILI_HOST: http://meilisearch:7700
@@ -29,22 +29,22 @@ services:
     volumes: [meelo-data:/data, meelo-config:/config]
     depends_on: [db, meilisearch, mq]
   scanner:
-    image: ghcr.io/arthi-chaud/meelo-scanner:v3.13.2
+    image: arthichaud/meelo-scanner:v3.13.2
     environment: {API_URL: http://server:4000, API_KEYS: change-me, INTERNAL_CONFIG_DIR: /config, INTERNAL_DATA_DIR: /data}
     volumes: [meelo-data:/data:ro, meelo-config:/config:ro]
     depends_on: [server]
   matcher:
-    image: ghcr.io/arthi-chaud/meelo-matcher:v3.13.2
+    image: arthichaud/meelo-matcher:v3.13.2
     environment: {API_URL: http://server:4000, API_KEYS: change-me, INTERNAL_CONFIG_DIR: /config, RABBITMQ_URL: amqp://meelo:change-me@mq:5672}
     volumes: [meelo-config:/config:ro]
     depends_on: [server, mq]
   transcoder:
-    image: ghcr.io/zoriya/kyoo_transcoder:5.2.1
+    image: zoriya/kyoo_transcoder:5.2.1
     environment: {GOCODER_SAFE_PATH: /data, PGUSER: meelo, PGPASSWORD: change-me, PGDATABASE: meelo, PGHOST: db, PGPORT: 5432}
     volumes: [meelo-data:/data:ro]
     depends_on: [db]
   front:
-    image: ghcr.io/arthi-chaud/meelo-front:v3.13.2
+    image: arthichaud/meelo-front:v3.13.2
     environment: {PUBLIC_SERVER_URL: http://localhost:5000/api, SSR_SERVER_URL: http://server:4000, PUBLIC_SCANNER_URL: http://localhost:5000/scanner, SSR_SCANNER_URL: http://scanner:8133, PUBLIC_MATCHER_URL: http://localhost:5000/matcher, SSR_MATCHER_URL: http://matcher:6789}
     depends_on: [server, scanner, matcher]
   nginx:
