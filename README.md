@@ -43,7 +43,6 @@ Meelo 是一个可在自有 NAS 上运行的容器应用。
 - 上游：https://github.com/Arthi-chaud/Meelo
 - 镜像：https://github.com/Arthi-chaud/Meelo/pkgs/container/meelo-front
 
-
 ## 仓库文件
 
 - README.md：项目说明与双架构部署说明。
